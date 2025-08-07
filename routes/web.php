@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\GoogleCalendarController;
+use App\Http\Controllers\GoogleEmailController;
+use App\Http\Controllers\GoogleTasksController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,7 +33,11 @@ Route::middleware('auth')->group(function () {
 //must be authenticated to visit these routes
 Route::middleware('auth')->group(function () {
     Route::resource('books', BookController::class);
+    
+    // Google Services Routes
+    Route::get('/calendar', [GoogleCalendarController::class, 'index'])->name('calendar.index');
+    Route::get('/email', [GoogleEmailController::class, 'index'])->name('email.index');
+    Route::get('/todos', [GoogleTasksController::class, 'index'])->name('todos.index');
 });
-
 
 require __DIR__.'/auth.php';

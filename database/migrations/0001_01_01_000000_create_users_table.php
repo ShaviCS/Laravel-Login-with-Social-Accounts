@@ -18,6 +18,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password')->nullable();
             $table->string('google_id')->nullable();
+            $table->json('google_token')->nullable()->after('google_id');
+            $table->string('google_refresh_token')->nullable()->after('google_token');
             $table->rememberToken();
             $table->timestamps();
         });
@@ -46,5 +48,8 @@ return new class extends Migration
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn(['google_token', 'google_refresh_token']);
+        });
     }
 };
